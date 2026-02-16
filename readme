@@ -1,32 +1,25 @@
-# ISKCON Water Logistics Platform
-> Android logistics application managing 30-vehicle fleet delivering 30,000+ gallons daily
+ISKCON Water Logistics Platform
 
-⚠️ **Note:** This is a case study of proprietary work completed during my internship at SmartBuild Automation. Code cannot be shared due to NDA, but I've documented the architecture, technical decisions, and my contributions.
+Android logistics app managing a 30-vehicle fleet distributing 30,000+ gallons daily
+⚠️ Proprietary work completed during internship at SmartBuild Automation. Code cannot be shared due to NDA. Architecture, technical decisions, and my contributions are documented here.
 
-## 🎯 Problem Statement
-ISKCON temples needed a system to track and coordinate daily water distribution across 50+ locations using a 30-vehicle fleet. Previously, delivery tracking was manual and paper-based, leading to missed deliveries, lack of accountability, and no centralized visibility into distribution operations.
+⸻
 
-## 💡 Solution
-Designed and deployed an Android-based logistics tracking application for delivery drivers, paired with a Supabase backend that administrators managed through the web portal. The system enabled real-time delivery confirmations and centralized record-keeping for fleet operations.
+🎯 Overview
 
-## 🛠️ Technical Stack
+ISKCON temples needed a centralized system to track and coordinate daily water deliveries across 50+ locations using a 30-vehicle fleet.
 
-**Mobile Application:**
-- **Java (Android)** - Native Android application for delivery drivers
-- **HTTPS** - Secure communication protocol for all database requests
-- **REST APIs** - RESTful architecture for communication with Supabase backend
+Challenges of previous system:
+	•	Manual, paper-based tracking
+	•	Missed deliveries & lack of accountability
+	•	No centralized visibility into operations
 
-**Backend & Database:**
-- **Supabase** - Backend-as-a-Service platform
-- **PostgreSQL** - Relational database for vehicles, routes, locations, and delivery records
-- **Supabase Web Portal** - Admin interface for managing data and monitoring deliveries
+Solution:
+Developed a native Android app for drivers integrated with a Supabase backend, enabling real-time delivery confirmations, route management, and centralized record-keeping.
 
-**Data Flow:**
-- Android app → HTTPS/REST → Supabase PostgreSQL database
-- Administrators monitor and manage operations via Supabase web dashboard
 
 ## 🏗️ System Architecture
-```
+
 ┌──────────────────────────────────────────────────────────┐
 │              Supabase Web Portal                         │
 │         (Admin Dashboard - Browser-based)                │
@@ -61,122 +54,110 @@ Designed and deployed an Android-based logistics tracking application for delive
 │  • Record delivery details (quantity, timestamp)         │
 │  • Submit delivery confirmations                         │
 └──────────────────────────────────────────────────────────┘
-        (30+ drivers using the app simultaneously)
-```
+ (30+ drivers using the app simultaneously on their device)
 
-## 📱 Application Features
+🛠️ Technology Stack
 
-**Driver Android App:**
-- **Daily Route View:** Drivers see their assigned delivery locations for the day
-- **Delivery Tracking:** Mark deliveries as completed with timestamp and quantity delivered
-- **Status Updates:** Real-time submission of delivery confirmations to central database
-- **Delivery History:** View past delivery records for accountability
+Mobile Application:
+	•	Java (Android)
+	•	HTTPS for secure communication
+	•	REST APIs to Supabase backend
 
-**Admin Dashboard (Supabase Portal):**
-- **Fleet Overview:** Monitor all 30 vehicles and their delivery status in real-time
-- **Route Management:** Assign delivery routes and locations to specific drivers
-- **Delivery Monitoring:** Track which deliveries are completed vs. pending throughout the day
-- **Reporting:** Generate daily/weekly distribution reports showing gallons delivered per location
-- **Data Management:** Maintain master data for vehicles, drivers, and delivery locations
+Backend & Database:
+	•	Supabase (BaaS)
+	•	PostgreSQL database
+	•	Supabase Web Portal for administration
 
-## 👨‍💻 My Role & Contributions
+Data Flow:
+	•	Driver updates → REST API → PostgreSQL → Admin portal
+	•	Admins can monitor & update deliveries in real-time
 
-**Solo Developer - Full Product Lifecycle (2 months):**
+⸻
 
-**Requirements Gathering:**
-- Collaborated directly with temple administrators to understand existing manual processes
-- Mapped paper-based delivery workflows into digital system requirements
-- Identified key pain points: lack of real-time visibility, manual record-keeping, accountability gaps
+📱 Key Features
 
-**System Design:**
-- Architected PostgreSQL database schema with tables for vehicles, drivers, locations, deliveries, and schedules
-- Designed REST API contract between Android app and Supabase backend
-- Planned data model to support 50+ locations, 30+ vehicles, and daily delivery records
+Driver App:
+	•	Daily route overview
+	•	Delivery status updates with timestamps & quantities
+	•	Delivery history for accountability
+	•	Simple, intuitive UI for fast operation
 
-**Android Development:**
-- Built native Android application in Java for delivery drivers
-- Implemented secure HTTPS communication with Supabase REST APIs
-- Designed intuitive UI for drivers to quickly update delivery status during busy routes
-- Handled offline scenarios with local validation before syncing to backend
+Admin Dashboard:
+	•	Real-time fleet & delivery monitoring
+	•	Route & location management
+	•	Reporting: daily/weekly delivery volumes
+	•	Centralized master data management
 
-**Backend Configuration:**
-- Set up Supabase project with PostgreSQL database
-- Configured REST API endpoints for CRUD operations on delivery data
-- Implemented authentication to restrict app access to authorized drivers only
-- Designed database schema with proper indexing for fast queries on daily operations
+⸻
 
-**Deployment & Training:**
-- Deployed Android app to 30+ driver devices
-- Conducted training sessions for drivers on app usage
-- Trained administrators on using Supabase web portal for monitoring and reporting
-- Provided post-launch support and bug fixes
+👨‍💻 My Contributions
 
-## 📊 Impact
+Solo Developer – Full Product Lifecycle (2 months)
 
-- **30+ vehicles** actively using the Android app for delivery tracking
-- **50+ delivery locations** managed with centralized record-keeping
-- **30,000+ gallons** of water distribution tracked daily with real-time confirmations
-- **Eliminated paper-based tracking** reducing data entry errors and lost records
-- **Real-time visibility** enabled administrators to identify and resolve delivery issues same-day
-- **2-month delivery timeline** from requirements gathering to production rollout
+Requirements Gathering:
+	•	Worked with temple administrators to understand manual delivery workflows
+	•	Mapped paper-based processes to a digital system
 
-## 🧠 Technical Challenges & Solutions
+System Design:
+	•	Designed PostgreSQL schema for vehicles, drivers, locations, deliveries, and schedules
+	•	Defined REST API contract between Android app and Supabase backend
 
-### Challenge 1: Real-time delivery updates without GPS tracking
-**Problem:** Budget constraints meant no GPS tracking; administrators still needed timely delivery visibility  
-**Solution:** Designed simple status update workflow where drivers manually confirm deliveries via app. Updates immediately reflected in Supabase dashboard, giving admins near-real-time visibility without expensive GPS hardware.
+Android Development:
+	•	Built native Android app in Java
+	•	Implemented secure HTTPS/REST communication
+	•	Designed intuitive UI for non-technical drivers
+	•	Handled offline validation with local storage before syncing
 
-### Challenge 2: Handling 30+ concurrent drivers submitting updates simultaneously
-**Problem:** Multiple drivers completing deliveries at the same time could cause database bottlenecks  
-**Solution:** Leveraged Supabase's built-in connection pooling and PostgreSQL performance. Designed efficient REST API calls with minimal payload size. Tested with simulated concurrent requests to ensure sub-second response times.
+Backend Configuration:
+	•	Configured Supabase project, database, and REST API endpoints
+	•	Set up authentication for authorized driver access
+	•	Indexed tables for efficient daily operations
 
-### Challenge 3: Ensuring data reliability with non-technical drivers
-**Problem:** Delivery drivers had varying technical literacy; app needed to be foolproof  
-**Solution:** Built extremely simple UI with large buttons, clear labels, and confirmation dialogs. Implemented client-side validation to prevent incomplete submissions. Added error handling with user-friendly messages in local language.
+Deployment & Training:
+	•	Deployed app to 30+ driver devices
+	•	Trained drivers & administrators
+	•	Provided post-launch support and bug fixes
 
-### Challenge 4: Admin access without building custom admin app
-**Problem:** Limited time (2 months) meant no bandwidth for separate admin application  
-**Solution:** Utilized Supabase's built-in web portal as admin dashboard. Configured table views, filters, and permissions so administrators could manage all operations directly through Supabase interface without custom admin UI.
+⸻
 
-### Challenge 5: Secure authentication for 30+ driver accounts
-**Problem:** Needed to restrict app access to authorized drivers only, without complex login flows  
-**Solution:** Used Supabase Authentication with email/password for driver accounts. Pre-created accounts for all drivers and distributed credentials during training. Implemented auto-login after initial setup for driver convenience.
+📊 Impact
+	•	30+ vehicles actively tracked
+	•	50+ delivery locations centralized
+	•	30,000+ gallons of water distribution confirmed daily
+	•	Eliminated paper-based tracking, reducing errors and lost records
+	•	Real-time visibility for administrators to resolve delivery issues same-day
+	•	2-month timeline from requirements to production rollout
 
-## 📚 Key Learnings
+⸻
 
-- **Requirements matter more than features:** Spent significant time understanding actual operational workflows before writing any code. This prevented feature creep and ensured the system solved real problems.
+🧠 Challenges & Solutions
 
-- **Leverage existing platforms:** Using Supabase's web portal as the admin dashboard saved weeks of development time and allowed me to focus on the driver-facing Android app.
+1. Real-time updates without GPS
+	•	Drivers manually confirm deliveries
+	•	Updates reflected immediately in admin dashboard
 
-- **Design for your users:** Drivers weren't tech-savvy, so simplicity was more important than features. Large buttons and clear confirmations prevented user errors.
+2. Handling 30+ concurrent driver updates
+	•	Supabase connection pooling + efficient REST calls
+	•	Simulated concurrent testing to ensure sub-second response
 
-- **Production systems need reliability:** With 30,000 gallons distributed daily, downtime wasn't acceptable. Built with proper error handling, validation, and tested thoroughly before rollout.
+3. Non-technical driver usability
+	•	Simple UI with large buttons and clear labels
+	•	Client-side validation & error messages in local language
 
-- **Real-world constraints drive design:** No GPS tracking due to budget meant designing around manual updates. Constraints forced creative solutions that still met business needs.
+4. Admin access without building a custom portal
+	•	Leveraged Supabase web portal with table views, filters, and permissions
 
-## 🔧 Technical Implementation Details
+5. Secure authentication for drivers
+	•	Supabase email/password accounts
+	•	Auto-login for convenience after initial setup
 
-**Database Schema (PostgreSQL):**
-```
-vehicles: id, vehicle_number, capacity, driver_id, status
-drivers: id, name, phone, email, auth_id
-locations: id, name, address, daily_requirement
-deliveries: id, vehicle_id, location_id, scheduled_date, status, quantity_delivered, delivery_timestamp
-schedules: id, vehicle_id, location_id, scheduled_date, assigned_quantity
-```
 
-**Key REST API Endpoints:**
-- `GET /deliveries?driver_id={id}&date={date}` - Fetch assigned deliveries for a driver
-- `POST /deliveries/{id}/complete` - Mark delivery as completed with quantity and timestamp
-- `GET /deliveries?date={date}&status=pending` - Admin view of pending deliveries
-- `GET /deliveries/summary?start_date={}&end_date={}` - Generate delivery reports
+📚 Key Learnings
+	•	Understand workflows first: Requirements gathering prevented feature creep
+	•	Leverage existing platforms: Supabase portal saved development time
+	•	Design for users: Simplicity beats complexity for non-technical users
+	•	Reliability matters: Daily 30,000 gallons of water required robust error handling
+	•	Work within constraints: Budget limits (no GPS) encouraged creative solutions
 
-**Android App Architecture:**
-- **Activity-based navigation:** Simple activity flow for login → delivery list → delivery detail → confirmation
-- **Retrofit library:** HTTP client for REST API communication with Supabase
-- **SharedPreferences:** Local storage for driver authentication token
-- **RecyclerView:** Efficient list rendering for daily delivery routes
-
----
-
-**Questions about this project?** Feel free to reach out at hrishi.prahalad@gmail.com
+Questions about this project?
+📧 hrishi.prahalad@gmail.com
