@@ -177,11 +177,6 @@ schedules: id, vehicle_id, location_id, scheduled_date, assigned_quantity
 - **SharedPreferences:** Local storage for driver authentication token
 - **RecyclerView:** Efficient list rendering for daily delivery routes
 
-## 🔗 Related Projects
-
-- [Everclean Home Servicing](https://github.com/Hrishikesh6187/Everclean) - Full-stack platform with similar Supabase + TypeScript architecture
-- [Smart Home IoT Applications](https://github.com/Hrishikesh6187) - Additional mobile development work
-
 ---
 
 **Questions about this project?** Feel free to reach out at hrishi.prahalad@gmail.com
